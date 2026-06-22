@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — DevMartins</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       CABEÇALHO / MENU DE NAVEGAÇÃO (igual em todas as páginas)
+  ====================================================== -->
+  <header>
+    <nav class="nav-container container">
+      <a href="index.html" class="logo">Dev<span>Martins</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="form.html">Contato</a></li>
+        <li><a href="formAction.html">Dados</a></li>
+        <li><a href="about.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======================================================
+       CONTEÚDO PRINCIPAL
+  ====================================================== -->
+  <main>
+
+    <!-- Cabeçalho da página -->
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <h1>ℹ️ Sobre o Projeto</h1>
+        <p>Conheça o DevMartins, seu autor e as escolhas técnicas adotadas.</p>
+      </div>
+    </section>
+
+    <!-- Sobre o Autor -->
+    <section class="secao">
+      <div class="container">
+        <div class="sobre-grid">
+
+          <!-- Coluna esquerda: imagem + nome -->
+          <div class="sobre-imagem">
+            <div class="avatar-wrapper">
+              <!-- Imagem da pasta images/ (caminho relativo) -->
+              <img src="images/avatar.svg" alt="Avatar do autor">
+            </div>
+            <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:0.25rem;">
+              Nelson Martins
+            </h3>
+            <p style="color:var(--cor-cinza); font-size:0.95rem;">
+              Estudante ADS
+            </p>
+            <p style="color:var(--cor-primaria); font-size:0.9rem; font-weight:600; margin-top:0.25rem;">
+              PUCPR &mdash; 2026
+            </p>
+          </div>
+
+          <!-- Coluna direita: texto sobre o autor -->
+          <div class="sobre-texto">
+            <h2>Olá! sou Nelson Martins do DevMartins 👋</h2>
+            <p>
+              Este projeto foi desenvolvido como atividade avaliativa da disciplina de
+              <strong>Fundamentos de Programação Web</strong> na PUCPR. O objetivo foi
+              criar um site completo utilizando apenas as tecnologias fundamentais
+              do front-end: HTML, CSS e JavaScript.
+            </p>
+            <p>
+              O DevMartins representa a jornada no aprendizado do desenvolvimento web,
+              onde cada linha de código foi escrita manualmente — sem frameworks,
+              sem bibliotecas externas, sem plataformas de código pronto.
+            </p>
+            <p>
+              <em>
+                (Personalize este texto com suas informações: trajetória,
+                motivações e o que você aprendeu durante o desenvolvimento.)
+              </em>
+            </p>
+
+            <!-- Tags de tecnologias utilizadas -->
+            <div class="tags-tech">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Flexbox</span>
+              <span class="tag">CSS Grid</span>
+              <span class="tag">@keyframes</span>
+              <span class="tag">DOM</span>
+              <span class="tag">URLSearchParams</span>
+              <span class="tag">Regex</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalhes Técnicos do Site -->
+    <section class="secao secao-fundo-branco">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>Detalhes Técnicos</h2>
+          <p>Como o DevMartins foi construído, organizado e estilizado.</p>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-cards">
+
+          <div class="card">
+            <span class="card-icone">🏗️</span>
+            <h3>Estrutura HTML</h3>
+            <p>
+              4 páginas com marcação semântica: <code>&lt;header&gt;</code>,
+              <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+              <code>&lt;section&gt;</code> e <code>&lt;footer&gt;</code>.
+              Recursos externos em subpastas (<code>css/</code>,
+              <code>js/</code>, <code>images/</code>) com caminhos relativos.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">🎨</span>
+            <h3>Estilização CSS</h3>
+            <p>
+              Um arquivo CSS com variáveis (<code>:root</code>), classes
+              reutilizáveis, Flexbox e Grid Layout, animações com
+              <code>@keyframes</code>, pseudo-elementos (<code>::before</code>)
+              e media queries para responsividade mobile.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">⚡</span>
+            <h3>Dinamismo JavaScript</h3>
+            <p>
+              3 arquivos JS com responsabilidades separadas: menu hambúrguer
+              responsivo (<code>main.js</code>), validação do formulário
+              (<code>form.js</code>) e leitura de parâmetros GET
+              (<code>formAction.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">📋</span>
+            <h3>Formulário Validado</h3>
+            <p>
+              8 campos com validação JavaScript:
+              nome (regex), e-mail (regex), telefone (regex + máscara),
+              data de nascimento (range etário), gênero (radio obrigatório),
+              interesses (checkbox ≥ 1), mensagem (min/max chars)
+              e termos (obrigatório).
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript em Ação -->
+    <section class="secao">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>JavaScript em Ação</h2>
+          <p>O que cada script faz neste projeto.</p>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-cards">
+
+          <div class="card">
+            <span class="card-icone">🍔</span>
+            <h3>Menu Hambúrguer</h3>
+            <p>
+              Botão que abre/fecha o menu em dispositivos móveis.
+              Anima as três barras para formar um "×" e fecha automaticamente
+              ao clicar fora ou em um link (<code>main.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">🔗</span>
+            <h3>Link Ativo</h3>
+            <p>
+              Detecta a página atual via <code>window.location.pathname</code>
+              e marca automaticamente o link correspondente no menu com a
+              classe <code>ativo</code> (<code>main.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">✅</span>
+            <h3>Validação em Tempo Real</h3>
+            <p>
+              Ao sair de cada campo (<code>blur</code>), a validação é acionada.
+              O campo fica verde (<code>.valido</code>) ou vermelho
+              (<code>.erro</code>) com mensagem explicativa (<code>form.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">📱</span>
+            <h3>Máscara de Telefone</h3>
+            <p>
+              Formata automaticamente o número digitado para o padrão
+              <code>(XX) XXXXX-XXXX</code> enquanto o usuário digita,
+              usando <code>replace(/\D/g, '')</code> e concatenação
+              (<code>form.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">🔢</span>
+            <h3>Contador de Caracteres</h3>
+            <p>
+              Exibe em tempo real quantos caracteres foram digitados na mensagem,
+              mudando de cor conforme o progresso: cinza → verde (≥ 20)
+              → vermelho (> 450) (<code>form.js</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">📡</span>
+            <h3>Leitura de Dados GET</h3>
+            <p>
+              Usa <code>URLSearchParams(window.location.search)</code> para
+              ler todos os parâmetros da URL e monta dinamicamente a tabela
+              de resultados com <code>document.createElement</code>
+              (<code>formAction.js</code>).
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="secao-cta">
+      <div class="container">
+        <h2>Experimente o formulário!</h2>
+        <p>Veja como a validação e o envio via GET funcionam na prática.</p>
+        <a href="form.html" class="btn btn-branco">Ir para o Formulário</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       RODAPÉ
+  ====================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 DevMartins &mdash; Desenvolvido com HTML, CSS e JavaScript.</p>
+      <nav class="footer-nav">
+        <a href="index.html">Início</a>
+        <a href="form.html">Contato</a>
+        <a href="formAction.html">Dados</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

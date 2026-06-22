@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Contato — DevMartins</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       CABEÇALHO / MENU DE NAVEGAÇÃO (igual em todas as páginas)
+  ====================================================== -->
+  <header>
+    <nav class="nav-container container">
+      <a href="index.html" class="logo">Dev<span>Martins</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="form.html">Contato</a></li>
+        <li><a href="formAction.html">Dados</a></li>
+        <li><a href="about.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======================================================
+       CONTEÚDO PRINCIPAL
+  ====================================================== -->
+  <main>
+
+    <!-- Cabeçalho da página -->
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <h1>📝 Formulário de Contato</h1>
+        <p>Preencha todos os campos. Todos são obrigatórios.</p>
+      </div>
+    </section>
+
+    <!-- Formulário -->
+    <section class="secao">
+      <div class="container">
+        <div class="form-wrapper">
+
+          <div class="alerta alerta-info">
+            ℹ️ Os dados serão enviados via método <strong>GET</strong> e exibidos
+            na próxima página com JavaScript.
+          </div>
+
+          <!--
+            method="get"  → dados vão para a URL como query string
+            action        → página que receberá os dados
+            novalidate    → desativa validação nativa do browser (usamos JS)
+          -->
+          <form id="formContato" method="get" action="formAction.html" novalidate>
+
+            <!-- 1. NOME -->
+            <div class="form-grupo">
+              <label for="nome">
+                Nome Completo <span class="obrigatorio">*</span>
+              </label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                class="form-controle"
+                placeholder="Seu nome completo"
+                maxlength="80"
+                autocomplete="name"
+              >
+              <span id="nomeErro" class="msg-erro"></span>
+            </div>
+
+            <!-- 2 + 3. E-MAIL e TELEFONE (lado a lado) -->
+            <div class="form-linha">
+              <div class="form-grupo">
+                <label for="email">
+                  E-mail <span class="obrigatorio">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-controle"
+                  placeholder="seu@email.com"
+                  autocomplete="email"
+                >
+                <span id="emailErro" class="msg-erro"></span>
+              </div>
+
+              <div class="form-grupo">
+                <label for="telefone">
+                  Telefone <span class="obrigatorio">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="telefone"
+                  name="telefone"
+                  class="form-controle"
+                  placeholder="(XX) XXXXX-XXXX"
+                  maxlength="15"
+                  autocomplete="tel"
+                >
+                <span id="telefoneErro" class="msg-erro"></span>
+              </div>
+            </div>
+
+            <!-- 4. DATA DE NASCIMENTO -->
+            <div class="form-grupo">
+              <label for="dataNasc">
+                Data de Nascimento <span class="obrigatorio">*</span>
+              </label>
+              <input
+                type="date"
+                id="dataNasc"
+                name="dataNasc"
+                class="form-controle"
+              >
+              <span id="dataNascErro" class="msg-erro"></span>
+            </div>
+
+            <!-- 5. GÊNERO (radio buttons) -->
+            <div class="form-grupo">
+              <label>Gênero <span class="obrigatorio">*</span></label>
+              <div class="grupo-opcoes" id="generoGrupo">
+                <label class="opcao">
+                  <input type="radio" name="genero" value="masculino">
+                  Masculino
+                </label>
+                <label class="opcao">
+                  <input type="radio" name="genero" value="feminino">
+                  Feminino
+                </label>
+                <label class="opcao">
+                  <input type="radio" name="genero" value="outro">
+                  Outro
+                </label>
+                <label class="opcao">
+                  <input type="radio" name="genero" value="nao-informar">
+                  Prefiro não informar
+                </label>
+              </div>
+              <span id="generoErro" class="msg-erro"></span>
+            </div>
+
+            <!-- 6. INTERESSES (checkboxes — múltipla escolha) -->
+            <div class="form-grupo">
+              <label>Áreas de Interesse <span class="obrigatorio">*</span></label>
+              <div class="grupo-opcoes">
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="html">
+                  HTML
+                </label>
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="css">
+                  CSS
+                </label>
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="javascript">
+                  JavaScript
+                </label>
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="python">
+                  Python
+                </label>
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="design">
+                  Design UI/UX
+                </label>
+                <label class="opcao">
+                  <input type="checkbox" name="interesses" value="outro">
+                  Outro
+                </label>
+              </div>
+              <span id="interessesErro" class="msg-erro"></span>
+            </div>
+
+            <!-- 7. MENSAGEM (textarea com contador) -->
+            <div class="form-grupo">
+              <label for="mensagem">
+                Mensagem <span class="obrigatorio">*</span>
+              </label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                class="form-controle"
+                placeholder="Escreva sua mensagem (mínimo 20 caracteres)..."
+                maxlength="500"
+              ></textarea>
+              <div class="contagem-chars" id="contagemChars">0/500 caracteres</div>
+              <span id="mensagemErro" class="msg-erro"></span>
+            </div>
+
+            <hr class="divisor">
+
+            <!-- 8. TERMOS DE USO (checkbox obrigatório) -->
+            <div class="form-grupo">
+              <label class="opcao" style="font-weight:normal; color:var(--cor-cinza);">
+                <input type="checkbox" id="termos" name="termos" value="sim">
+                Declaro que li e concordo com os
+                <strong>Termos de Uso</strong> e a
+                <strong>Política de Privacidade</strong>.
+                <span class="obrigatorio">*</span>
+              </label>
+              <span id="termosErro" class="msg-erro"></span>
+            </div>
+
+            <!-- Botão de envio -->
+            <button
+              type="submit"
+              class="btn btn-primario"
+              style="width:100%; justify-content:center; margin-top:0.5rem;"
+            >
+              Enviar Formulário →
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       RODAPÉ
+  ====================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 DevMartins &mdash; Desenvolvido com HTML, CSS e JavaScript.</p>
+      <nav class="footer-nav">
+        <a href="index.html">Início</a>
+        <a href="form.html">Contato</a>
+        <a href="formAction.html">Dados</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

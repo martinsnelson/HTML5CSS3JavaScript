@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados Recebidos — DevMartins</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       CABEÇALHO / MENU DE NAVEGAÇÃO (igual em todas as páginas)
+  ====================================================== -->
+  <header>
+    <nav class="nav-container container">
+      <a href="index.html" class="logo">Dev<span>Martins</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="form.html">Contato</a></li>
+        <li><a href="formAction.html">Dados</a></li>
+        <li><a href="about.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======================================================
+       CONTEÚDO PRINCIPAL
+  ====================================================== -->
+  <main>
+
+    <!-- Cabeçalho da página -->
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <h1>📊 Dados Recebidos</h1>
+        <p>Dados capturados via método GET e exibidos com JavaScript.</p>
+      </div>
+    </section>
+
+    <!-- Área de resultados -->
+    <section class="secao">
+      <div class="container">
+
+        <!--
+          #semDados: exibido pelo JS quando não há parâmetros na URL
+          (estado inicial: oculto)
+        -->
+        <div id="semDados" class="tabela-resultado" style="display:none;">
+          <div class="resultado-card">
+            <div class="sem-dados">
+              <span class="sem-dados-icone">📭</span>
+              <h3>Nenhum dado recebido</h3>
+              <p>
+                Esta página exibe os dados enviados pelo formulário via método GET.
+                Preencha o formulário primeiro.
+              </p>
+              <br>
+              <a href="form.html" class="btn btn-primario">Ir para o Formulário</a>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          #conteudoDados: exibido pelo JS quando há parâmetros na URL
+          (estado inicial: oculto)
+        -->
+        <div id="conteudoDados" class="tabela-resultado" style="display:none;">
+
+          <!-- Alerta de sucesso (mostrado pelo JS) -->
+          <div class="alerta alerta-sucesso" id="alertaSucesso" style="display:none;">
+            ✅ Dados recebidos com sucesso via método GET e exibidos com JavaScript!
+          </div>
+
+          <!-- Tabela dos dados (linhas inseridas dinamicamente pelo JS) -->
+          <div class="resultado-card">
+            <table id="tabelaResultado" style="display:none;">
+              <thead>
+                <tr>
+                  <th colspan="2" style="text-align:center; font-size:1rem;">
+                    📋 Dados do Formulário
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="corpoResultado">
+                <!-- Linhas inseridas por js/formAction.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Botões de navegação pós-resultado -->
+          <div style="text-align:center; margin-top:1.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a href="form.html"  class="btn btn-contorno">← Voltar ao Formulário</a>
+            <a href="index.html" class="btn btn-primario">Página Inicial</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Explicação técnica (sempre visível) -->
+    <section class="secao secao-fundo-branco">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>Como funciona?</h2>
+          <p>Entenda o fluxo de envio e recepção dos dados.</p>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-cards">
+          <div class="card">
+            <span class="card-icone">1️⃣</span>
+            <h3>Preenchimento e Validação</h3>
+            <p>
+              O usuário preenche o formulário em <strong>form.html</strong>.
+              O JavaScript valida todos os 8 campos (regex, ranges, obrigatoriedade)
+              antes de liberar o envio.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">2️⃣</span>
+            <h3>Envio via GET</h3>
+            <p>
+              Aprovada a validação, o formulário é submetido com
+              <code>method="get"</code>. Os dados aparecem na URL como
+              <em>query string</em> (ex: <code>?nome=João&amp;email=...</code>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">3️⃣</span>
+            <h3>Leitura com JavaScript</h3>
+            <p>
+              <code>formAction.js</code> usa a API <code>URLSearchParams</code>
+              para ler os parâmetros da URL e constrói dinamicamente a tabela
+              acima com os dados recebidos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       RODAPÉ
+  ====================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 DevMartins &mdash; Desenvolvido com HTML, CSS e JavaScript.</p>
+      <nav class="footer-nav">
+        <a href="index.html">Início</a>
+        <a href="form.html">Contato</a>
+        <a href="formAction.html">Dados</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/formAction.js"></script>
+</body>
+</html>

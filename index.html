@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevMartins — Sua Zona de Desenvolvimento</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       CABEÇALHO / MENU DE NAVEGAÇÃO (igual em todas as páginas)
+  ====================================================== -->
+  <header>
+    <nav class="nav-container container">
+      <a href="index.html" class="logo">Dev<span>Martins</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="form.html">Contato</a></li>
+        <li><a href="formAction.html">Dados</a></li>
+        <li><a href="about.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======================================================
+       CONTEÚDO PRINCIPAL
+  ====================================================== -->
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">🚀 Fundamentos do Front-End</span>
+        <h1>Bem-vindo ao <em>DevMartins</em></h1>
+        <p>
+          Um espaço dedicado ao aprendizado de HTML, CSS e JavaScript —
+          as fundações do desenvolvimento web moderno. Tudo sem frameworks,
+          feito do zero.
+        </p>
+        <div class="hero-btns">
+          <a href="form.html"  class="btn btn-branco">Entrar em Contato</a>
+          <a href="about.html" class="btn btn-secundario">Saber Mais</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tecnologias Utilizadas -->
+    <section class="secao" id="tecnologias">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>Tecnologias Utilizadas</h2>
+          <p>Este site foi construído do zero com as três linguagens fundamentais do front-end.</p>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-cards">
+          <div class="card">
+            <span class="card-icone">🟧</span>
+            <h3>HTML5</h3>
+            <p>
+              Linguagem de marcação que estrutura o conteúdo das páginas.
+              Utilizamos elementos semânticos como <code>&lt;header&gt;</code>,
+              <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> e
+              <code>&lt;footer&gt;</code> para melhor organização e acessibilidade.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">🟦</span>
+            <h3>CSS3</h3>
+            <p>
+              Folhas de estilo em cascata que definem a apresentação visual.
+              Empregamos variáveis CSS (<code>:root</code>), Flexbox, Grid Layout,
+              animações com <code>@keyframes</code> e media queries para
+              design responsivo. Fonte de consulta W3Schools.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">🟨</span>
+            <h3>JavaScript</h3>
+            <p>
+              Linguagem de programação que traz dinamicidade às páginas.
+              Responsável pelo menu interativo, validação de formulários com regex,
+              máscara de telefone e leitura de parâmetros GET via
+              <code>URLSearchParams</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Páginas do Site -->
+    <section class="secao secao-fundo-branco">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>O que você encontra aqui</h2>
+          <p>Explore as quatro páginas que compõem o DevMartins.</p>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-cards">
+          <div class="card">
+            <span class="card-icone">🏠</span>
+            <h3>Página Inicial</h3>
+            <p>
+              Apresentação do projeto com destaque para as tecnologias utilizadas
+              e um panorama dos recursos disponíveis.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">📝</span>
+            <h3>Formulário de Contato</h3>
+            <p>
+              8 campos com validação completa via JavaScript: regex, máscaras,
+              radio buttons obrigatórios, checkboxes e contador de caracteres.
+            </p>
+            <br>
+            <a href="form.html" class="btn btn-contorno" style="font-size:0.88rem; padding:0.55rem 1.2rem;">
+              Acessar →
+            </a>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">📊</span>
+            <h3>Visualização de Dados</h3>
+            <p>
+              Captura e exibe os dados enviados via método GET, processados
+              inteiramente com JavaScript usando <code>URLSearchParams</code>.
+            </p>
+            <br>
+            <a href="formAction.html" class="btn btn-contorno" style="font-size:0.88rem; padding:0.55rem 1.2rem;">
+              Ver dados →
+            </a>
+          </div>
+
+          <div class="card">
+            <span class="card-icone">ℹ️</span>
+            <h3>Sobre o Projeto</h3>
+            <p>
+              Informações detalhadas sobre o projeto, o autor e as escolhas técnicas
+              de HTML, CSS e JavaScript adotadas no desenvolvimento.
+            </p>
+            <br>
+            <a href="about.html" class="btn btn-contorno" style="font-size:0.88rem; padding:0.55rem 1.2rem;">
+              Saiba mais →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Números do Projeto -->
+    <section class="secao">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>Números do Projeto</h2>
+          <div class="linha-decorativa"></div>
+        </div>
+
+        <div class="grade-stats">
+          <div class="stat">
+            <span class="stat-numero">4</span>
+            <span class="stat-label">Páginas HTML</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">1</span>
+            <span class="stat-label">Arquivo CSS</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">3</span>
+            <span class="stat-label">Arquivos JS</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">8</span>
+            <span class="stat-label">Campos Validados</span>
+          </div>
+          <div class="stat">
+            <span class="stat-numero">0</span>
+            <span class="stat-label">Frameworks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="secao-cta">
+      <div class="container">
+        <h2>Pronto para explorar?</h2>
+        <p>Preencha o formulário e veja como o JavaScript captura os dados via GET.</p>
+        <a href="form.html" class="btn btn-branco">Ir para o Formulário</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       RODAPÉ
+  ====================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 DevMartins &mdash; Desenvolvido com HTML, CSS e JavaScript.</p>
+      <nav class="footer-nav">
+        <a href="index.html">Início</a>
+        <a href="form.html">Contato</a>
+        <a href="formAction.html">Dados</a>
+        <a href="about.html">Sobre</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
