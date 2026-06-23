@@ -44,16 +44,17 @@
 
     dataNasc: {
       validar: function (v) {
-        if (!v) return false;
-        /* Adiciona T00:00:00 para evitar problemas de fuso horário */
-        var d   = new Date(v + 'T00:00:00');
+        /* Valida formato DD/MM/AAAA com regex */
+        if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v)) return false;
+        var partes = v.split('/');
+        var d = new Date(partes[2] + '-' + partes[1] + '-' + partes[0] + 'T00:00:00');
+        if (isNaN(d.getTime())) return false;
         var hoje = new Date();
-        /* Deve ter entre 10 e 120 anos */
         var minDate = new Date(hoje.getFullYear() - 120, hoje.getMonth(), hoje.getDate());
         var maxDate = new Date(hoje.getFullYear() - 10,  hoje.getMonth(), hoje.getDate());
         return d >= minDate && d <= maxDate;
       },
-      msg: 'Data inválida. O usuário deve ter entre 10 e 120 anos.'
+      msg: 'Data inválida. Use DD/MM/AAAA e idade entre 10 e 120 anos.'
     },
 
     genero: {
@@ -194,6 +195,25 @@
         v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
       } else if (v.length > 0) {
         v = '(' + v;
+      }
+
+      e.target.value = v;
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Máscara de data: formata DD/MM/AAAA em tempo real
+  ---------------------------------------------------------- */
+  var dataNascEl = document.getElementById('dataNasc');
+  if (dataNascEl) {
+    dataNascEl.addEventListener('input', function (e) {
+      var v = e.target.value.replace(/\D/g, '');
+      if (v.length > 8) v = v.slice(0, 8);
+
+      if (v.length > 4) {
+        v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
+      } else if (v.length > 2) {
+        v = v.slice(0, 2) + '/' + v.slice(2);
       }
 
       e.target.value = v;

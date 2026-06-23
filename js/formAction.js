@@ -74,11 +74,9 @@
     return div.innerHTML;
   }
 
-  /* Formata data de AAAA-MM-DD para DD/MM/AAAA */
+  /* Data já vem no formato DD/MM/AAAA enviado pelo formulário */
   function formatarData(str) {
     if (!str) return '';
-    var p = str.split('-');
-    if (p.length === 3) return p[2] + '/' + p[1] + '/' + p[0];
     return escaparHTML(str);
   }
 
